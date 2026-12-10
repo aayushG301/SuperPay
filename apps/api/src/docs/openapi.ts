@@ -80,4 +80,3 @@ export function buildOpenApiDocument(): ReturnType<OpenApiGeneratorV3['generateD
     servers: [{ url: env.API_PUBLIC_URL }],
   });
 }
-

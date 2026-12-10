@@ -14,8 +14,7 @@ export function errorHandler(
   res: Response,
   _next: NextFunction,
 ): void {
-  const requestId =
-    typeof res.locals.requestId === 'string' ? res.locals.requestId : 'unknown';
+  const requestId = typeof res.locals.requestId === 'string' ? res.locals.requestId : 'unknown';
 
   if (err instanceof AppError) {
     res.status(err.status).json({
@@ -66,4 +65,3 @@ export function errorHandler(
     },
   });
 }
-

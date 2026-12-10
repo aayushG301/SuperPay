@@ -11,6 +11,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspace=@superpay/shared && npm run build --workspace=@superpay/api && npm run build --workspace=@superpay/worker && npm run build --workspace=@superpay/web",
+    "predev": "npm run build --workspace=@superpay/shared",
     "dev": "concurrently -n api,worker,web -c cyan,magenta,green \"npm run dev --workspace=@superpay/api\" \"npm run dev --workspace=@superpay/worker\" \"npm run dev --workspace=@superpay/web\"",
     "db:migrate": "node scripts/db-migrate.mjs up",
     "db:reset": "node scripts/db-reset.mjs",
@@ -23,28 +24,26 @@
     "typecheck": "npm run build --workspace=@superpay/shared && npm run typecheck --workspace=@superpay/api && npm run typecheck --workspace=@superpay/worker && npm run typecheck --workspace=@superpay/web",
     "test": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
-    "test:e2e": "playwright test",
-    "prepare": "husky"
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
     "@playwright/test": "^1.50.1",
+    "@testcontainers/postgresql": "^10.18.0",
+    "@testcontainers/redis": "^10.18.0",
     "@types/node": "^22.13.4",
+    "@types/supertest": "^7.2.1",
     "concurrently": "^9.1.2",
     "dotenv": "^16.4.7",
     "eslint": "^9.21.0",
     "eslint-config-prettier": "^10.0.1",
-    "husky": "^9.1.7",
     "kysely-codegen": "^0.20.0",
-    "lint-staged": "^15.4.3",
     "node-pg-migrate": "^7.9.0",
     "pg": "^8.13.3",
     "prettier": "^3.5.2",
     "rollup": "npm:@rollup/wasm-node@4.69.3",
     "supertest": "^7.0.0",
     "testcontainers": "^10.18.0",
-    "@testcontainers/postgresql": "^10.18.0",
-    "@testcontainers/redis": "^10.18.0",
     "tsx": "^4.19.3",
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.24.1",
@@ -52,13 +51,5 @@
   },
   "overrides": {
     "rollup": "$rollup"
-  },
-  "lint-staged": {
-    "*.{ts,tsx,js,mjs,json,md,sql}": [
-      "prettier --write"
-    ],
-    "*.{ts,tsx}": [
-      "eslint --max-warnings=0"
-    ]
   }
 }

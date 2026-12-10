@@ -31,4 +31,3 @@ export const pool = createPool();
 export const db = new Kysely<Database>({
   dialect: new PostgresDialect({ pool }),
 });
-

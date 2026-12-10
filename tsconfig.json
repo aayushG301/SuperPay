@@ -8,4 +8,3 @@
   },
   "include": ["tests/**/*.ts", "db/**/*.ts", "playwright.config.ts"]
 }
-

@@ -44,4 +44,3 @@ describe('env validation', () => {
     ).toThrow(/WEBHOOK_SECRET_ENC_KEY/);
   });
 });
-

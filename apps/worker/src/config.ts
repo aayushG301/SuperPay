@@ -46,11 +46,8 @@ const workerEnvSchema = z
 
 const parsed = workerEnvSchema.safeParse(process.env);
 if (!parsed.success) {
-  const details = parsed.error.issues
-    .map((i) => `${i.path.join('.')}: ${i.message}`)
-    .join('; ');
+  const details = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
   throw new Error(`Invalid worker environment configuration: ${details}`);
 }
 
 export const workerEnv = parsed.data;
-

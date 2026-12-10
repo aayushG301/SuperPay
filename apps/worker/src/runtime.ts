@@ -37,4 +37,3 @@ export const redis = new Redis(workerEnv.REDIS_URL, {
 redis.on('error', (err) => {
   logger.error({ err }, 'Worker Redis error');
 });
-

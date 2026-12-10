@@ -49,4 +49,3 @@ export function maskPhone(phone: string): string {
   const suffix = phone.slice(-4);
   return `${prefix}****${suffix}`;
 }
-

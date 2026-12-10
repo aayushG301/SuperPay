@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  canonicalJson,
-  formatINR,
-  isValidPin,
-  maskPhone,
-  normalizePhone,
-} from '@superpay/shared';
+import { canonicalJson, formatINR, isValidPin, maskPhone, normalizePhone } from '@superpay/shared';
 
 describe('shared utilities', () => {
   it('normalizes Indian phone numbers to E.164', () => {
@@ -31,4 +25,3 @@ describe('shared utilities', () => {
     expect(canonicalJson({ b: 2, a: 1 })).toBe('{"a":1,"b":2}');
   });
 });
-

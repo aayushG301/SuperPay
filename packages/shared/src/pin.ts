@@ -31,4 +31,3 @@ export function isValidPin(pin: string): boolean {
 
   return !ascending && !descending;
 }
-

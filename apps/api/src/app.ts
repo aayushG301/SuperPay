@@ -6,7 +6,13 @@ import swaggerUi from 'swagger-ui-express';
 import { env } from './config/env.js';
 import { requestIdMiddleware } from './middleware/requestId.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { requireOriginCheck } from './middleware/auth.js';
+import { ipRateLimit } from './lib/rateLimit.js';
 import { healthRouter } from './modules/health/routes.js';
+import { authRouter } from './modules/auth/routes.js';
+import { accountsRouter } from './modules/accounts/routes.js';
+import { transfersRouter } from './modules/transfers/routes.js';
+import { adminRouter } from './modules/admin/routes.js';
 import { buildOpenApiDocument } from './docs/openapi.js';
 
 export function createApp(): express.Express {
@@ -45,9 +51,16 @@ export function createApp(): express.Express {
   });
   app.use('/docs', swaggerUi.serve, swaggerUi.setup(openApiDoc));
 
+  app.use(ipRateLimit('general', 100, 60));
+  app.use(requireOriginCheck);
+
+  app.use(authRouter);
+  app.use(accountsRouter);
+  app.use(transfersRouter);
+  app.use(adminRouter);
+
   app.use(notFoundHandler);
   app.use(errorHandler);
 
   return app;
 }
-

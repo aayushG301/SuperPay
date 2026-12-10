@@ -11,4 +11,3 @@ export const redis = new Redis(env.REDIS_URL, {
 redis.on('error', (err) => {
   logger.error({ err }, 'Redis client error');
 });
-

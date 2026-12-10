@@ -35,4 +35,3 @@ main().catch((err: unknown) => {
   logger.fatal({ err }, 'Failed to start SuperPay API');
   process.exit(1);
 });
-

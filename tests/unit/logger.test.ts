@@ -39,4 +39,3 @@ describe('pino redaction', () => {
     expect(output).toContain('500');
   });
 });
-

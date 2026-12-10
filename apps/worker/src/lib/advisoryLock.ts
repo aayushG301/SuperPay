@@ -19,10 +19,7 @@ export async function withAdvisoryLock<T>(
       return { acquired: false };
     }
     const result = await fn();
-    logger.debug(
-      { job: jobName, duration_ms: Date.now() - startedAt },
-      'Worker job completed',
-    );
+    logger.debug({ job: jobName, duration_ms: Date.now() - startedAt }, 'Worker job completed');
     return { acquired: true, result };
   } catch (err) {
     logger.error({ err, job: jobName, duration_ms: Date.now() - startedAt }, 'Worker job failed');
@@ -38,4 +35,3 @@ export async function withAdvisoryLock<T>(
     client.release();
   }
 }
-

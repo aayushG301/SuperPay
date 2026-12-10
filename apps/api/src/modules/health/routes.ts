@@ -37,4 +37,3 @@ healthRouter.get('/ready', async (_req, res) => {
     checks,
   });
 });
-

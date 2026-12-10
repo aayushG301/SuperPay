@@ -22,7 +22,15 @@ const bin = path.join(
 
 execFileSync(
   bin,
-  ['--url', databaseUrl, '--dialect', 'postgres', '--out-file', outFile, '--numeric-parser', 'number'],
+  [
+    '--url',
+    databaseUrl,
+    '--dialect',
+    'postgres',
+    '--out-file',
+    outFile,
+    '--numeric-parser',
+    'number',
+  ],
   { stdio: 'inherit', shell: process.platform === 'win32' },
 );
-

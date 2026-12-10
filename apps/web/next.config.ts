@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 
-const apiOrigin = process.env.API_INTERNAL_URL ?? process.env.API_PUBLIC_URL ?? 'http://localhost:4000';
+const apiOrigin =
+  process.env.API_INTERNAL_URL ?? process.env.API_PUBLIC_URL ?? 'http://localhost:4000';
 
 const nextConfig: NextConfig = {
   transpilePackages: ['@superpay/shared'],
@@ -32,4 +33,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-

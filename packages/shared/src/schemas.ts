@@ -20,11 +20,9 @@ export const phoneSchema = z
     return normalized;
   });
 
-export const pinSchema = z
-  .string()
-  .refine(isValidPin, {
-    message: 'PIN must be 6 digits and cannot be all-same or sequential',
-  });
+export const pinSchema = z.string().refine(isValidPin, {
+  message: 'PIN must be 6 digits and cannot be all-same or sequential',
+});
 
 export const rawPinInputSchema = z.string().regex(/^[0-9]{6}$/, 'PIN must be 6 digits');
 
@@ -125,4 +123,3 @@ export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type CreateTransferInput = z.infer<typeof createTransferSchema>;
 export type AdminTopUpInput = z.infer<typeof adminTopUpSchema>;
-

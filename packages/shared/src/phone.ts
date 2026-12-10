@@ -12,4 +12,3 @@ export function normalizePhone(raw: string): string | null {
   const e164 = parsed.number;
   return E164_REGEX.test(e164) ? e164 : null;
 }
-
